@@ -1,0 +1,99 @@
+# Check if a number is prime
+def isPrime(n):
+    if n <= 1:
+        return False
+    for i in range(2,int(n**0.5)+1):
+        if n % i == 0:
+            return False
+        return True
+    
+
+# print(isPrime(8))
+
+# Find the factorial of a number
+def factorial(n):
+    fact = 1
+    for i in range(1, n+1):
+        fact *= i
+    return fact
+
+def factorial2(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial2(n-1)
+
+# print(factorial2(5))
+
+# Check if a number is even or odd
+def evenOrOdd(n):
+    if n % 2 == 0:
+        print("Even")
+    else:
+        print("odd")
+
+# evenOrOdd(9)
+
+
+# Find the sum of digits of a number
+
+def sumOfDigit(n):
+    total = 0
+    while n > 0:
+        ld = n % 10 
+        total += ld
+        n = n //10
+    return total
+
+# print(sumOfDigit(1234))
+
+
+
+# Reverse a number
+
+def reverse(n):
+    revNum = 0
+    while n > 0:
+        ld = n % 10
+        revNum = (revNum * 10) + ld
+        n = n //10
+    return revNum
+
+# print(reverse(123))
+
+
+# Find the largest of three numbers
+def findLargest(a,b,c):
+    if a > b and a > c:
+        return a
+    elif b > c:
+        return b
+    else:
+        return c
+    
+
+# print(findLargest(199,23,3))
+
+
+# Check if a number is positive, negative, or zero
+
+# Generate the Fibonacci sequence up to n terms
+def fibonacci(n):
+    a , b = 0,1
+    for i in range(n):
+        print(a,end=" ")
+        a , b = b , a+b
+
+# fibonacci(5)
+
+
+# Check if a number is an Armstrong number
+def isArmstrong(n):
+    k = len(str(n))
+    total = 0
+    dup = n
+    while n > 0:
+        ld = n % 10
+        total += ld ** k
+        n = n //10
+
+    return dup == total
